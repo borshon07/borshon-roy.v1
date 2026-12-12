@@ -22,7 +22,7 @@ export default function ShapeWavesLite() {
     if (!canvas || !ctx) return;
 
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const cell = window.matchMedia("(pointer: coarse)").matches ? 30 : 22;
+    const cell = window.matchMedia("(pointer: coarse)").matches ? 40 : 36;
     const mouse = { x: -9999, y: -9999 };
     let w = 0;
     let h = 0;
@@ -87,7 +87,7 @@ export default function ShapeWavesLite() {
 
     const loop = (t: number) => {
       raf = requestAnimationFrame(loop);
-      if (document.hidden || t - last < 33) return;
+      if (document.hidden || t - last < 50) return;
       last = t;
       draw(t);
     };
