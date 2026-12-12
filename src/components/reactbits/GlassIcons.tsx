@@ -1259,7 +1259,7 @@ const GlassIcons = ({
                 style={{
                   width:
                     "calc(var(--glass-icons-size) + var(--glass-icons-gap))",
-                  whiteSpace: item.label.length <= 13 ? "nowrap" : "normal",
+                 whiteSpace: "nowrap",
                   textAlign: "center",
                   lineHeight: 1.25,
                   boxSizing: "border-box",
