@@ -1,0 +1,74 @@
+"use client";
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import ThemeToggle from "@/components/layout/ThemeToggle";
+import { profile } from "@/data/profile";
+import { cn } from "@/lib/utils";
+import MobileMenu from "./MobileMenu";
+
+interface Props {
+  title?: string; // page name on inner pages (like the active app name on a Mac)
+  fixed?: boolean;
+  menu?: boolean; // show the phone menu (home only)
+}
+
+export default function MenuBar({ title, fixed = false, menu = false }: Props) {
+  const [now, setNow] = useState<Date | null>(null);
+
+  useEffect(() => {
+    setNow(new Date());
+    const t = window.setInterval(() => setNow(new Date()), 30_000);
+    return () => window.clearInterval(t);
+  }, []);
+
+  const time = now?.toLocaleTimeString([], {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+  const date = now?.toLocaleDateString([], {
+    weekday: "short",
+    day: "numeric",
+    month: "short",
+  });
+
+  return (
+    <div
+      className={cn(
+        "glass flex h-11 items-center justify-between rounded-none border-x-0 border-t-0 px-4 text-[13px]",
+        fixed ? "fixed inset-x-0 top-0 z-50" : "relative z-20",
+      )}
+    >
+      <div className="flex min-w-0 items-center gap-4">
+        <Link
+          href="/"
+          aria-label="Home"
+          className="font-display text-sm font-bold"
+        >
+          BR<span className="text-signal">/</span>
+        </Link>
+        {title ? (
+          <span className="font-mono text-xs font-semibold uppercase tracking-widest">
+            {title}
+          </span>
+        ) : (
+          <>
+            <span className="truncate font-semibold">{profile.name}</span>
+            <span className="hidden text-soft/60 sm:inline">
+              {profile.title}
+            </span>
+          </>
+        )}
+      </div>
+      <div className="flex items-center gap-2 sm:gap-3">
+        <span
+          className="hidden font-mono text-xs text-soft/70 sm:inline"
+          suppressHydrationWarning
+        >
+          {date} {time}
+        </span>
+        <ThemeToggle />
+        {menu && <MobileMenu />}
+      </div>
+    </div>
+  );
+}
