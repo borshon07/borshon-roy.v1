@@ -1,20 +1,12 @@
 "use client";
-import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
-import { useTheme } from "@/components/layout/ThemeProvider";
-import { useLowPower } from "@/hooks/useLowPower";
 import Folder from "./Folder";
 import { folders } from "./folders";
 import MenuBar from "./MenuBar";
 import WelcomeWindow from "./WelcomeWindow";
-
-const NeonGlyphs = dynamic(() => import("@/components/reactbits/NeonGlyphs"), { ssr: false });
-const glyphColors = ["#FF7A2F", "#FFB57E", "#FFD166", "#E05A14", "#FF9A5C"];
-
-// lean settings: 1x resolution, light bloom, small chromatic effect
-const glyphProps = { dpr: 1, glow: 0.3, aberration: 0.2, depth: 8, cellSize: 18 };
+import FloatingGlyphs from "./FloatingGlyphs";
 
 interface Opening {
   id: string;
@@ -29,18 +21,8 @@ interface Opening {
 export default function HomeDesktop() {
   const router = useRouter();
   const reduce = useReducedMotion();
-  const { theme } = useTheme();
-  const low = useLowPower();
-  const deskRef = useRef<HTMLDivElement>(null);
   const [opening, setOpening] = useState<Opening | null>(null);
-  const [hidden, setHidden] = useState(false);
-
-  // stop rendering while the tab is in the background
-  useEffect(() => {
-    const on = () => setHidden(document.hidden);
-    document.addEventListener("visibilitychange", on);
-    return () => document.removeEventListener("visibilitychange", on);
-  }, []);
+  const timer = useRef<number>();
 
   const open = (id: string, rect: DOMRect) => {
     if (opening) return;
@@ -57,35 +39,17 @@ export default function HomeDesktop() {
       vw: window.innerWidth,
       vh: window.innerHeight,
     });
-    window.setTimeout(() => router.push(`/${id}`), 450);
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => router.push(`/${id}`), 450);
   };
 
   return (
-    <div className="relative flex flex-1 flex-col overflow-hidden bg-void">
-      <div aria-hidden className="static-bg pointer-events-none absolute inset-0 z-0" />
-      {low === false && (
-        <div aria-hidden className="pointer-events-none absolute inset-0 z-0">
-          <NeonGlyphs
-            colors={glyphColors}
-            lightMode={theme === "light"}
-            paused={hidden || !!opening}
-            {...glyphProps}
-          />
-        </div>
-      )}
-      {/* soft veil behind the welcome window keeps its text readable */}
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 z-0 bg-[radial-gradient(70%_60%_at_22%_55%,rgb(var(--c-void)/0.6),transparent_70%)]"
-      />
-
+    <div className="relative flex flex-1 flex-col overflow-hidden">
+            <FloatingGlyphs />
       <MenuBar menu />
 
-      <div
-        ref={deskRef}
-        className="relative z-10 flex flex-1 flex-col px-4 py-6 md:block md:min-h-[620px] md:px-0 md:py-0"
-      >
-        <WelcomeWindow constraintsRef={deskRef} />
+      <div className="relative z-10 flex flex-1 flex-col px-4 py-6 md:block md:min-h-[620px] md:px-0 md:py-0">
+        <WelcomeWindow />
 
         {/* folders live on the desktop; phones use the menu in the top bar */}
         <ul
@@ -105,7 +69,7 @@ export default function HomeDesktop() {
         </ul>
       </div>
 
-      {/* the folder grows into the screen using transforms only (no layout work) */}
+      {/* the folder grows into the screen using transforms only */}
       {opening && (
         <motion.div
           aria-hidden

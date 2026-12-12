@@ -6,7 +6,6 @@ import Providers from "@/components/layout/Providers";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Background from "@/components/layout/Background";
-import RouteTransition from "@/components/common/RouteTransition";
 
 const space = Space_Grotesk({
   subsets: ["latin"],
@@ -159,7 +158,6 @@ export default function RootLayout({
             <div className="flex flex-1 flex-col">{children}</div>
             <Footer />
           </div>
-          <RouteTransition />
         </Providers>
       </body>
     </html>

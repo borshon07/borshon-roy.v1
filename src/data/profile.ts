@@ -5,7 +5,7 @@ export const profile = {
   email: "borshonroy73@gmail.com",
   github: "https://github.com/borshon07",
   linkedin: "https://linkedin.com/in/borshon-roy09/",
-  photo: null as string | null,
+  photo: "/images/borshon.jpg" as string | null,
   intro:
     "I am a MERN Stack Developer interested in building modern web applications and solving real-world problems through code. I enjoy learning new technologies, improving my development skills, and creating useful digital experiences.",
   heroText:
