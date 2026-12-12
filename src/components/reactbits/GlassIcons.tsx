@@ -127,7 +127,7 @@ const FACE = `pointer-events-none absolute inset-0 z-[2] grid place-items-center
 const GLYPH =
   "grid h-[40%] w-[40%] place-items-center text-[var(--glass-icons-ink)] [filter:drop-shadow(0_1px_3px_var(--glass-icons-glyph-shadow))] [&>svg]:h-full [&>svg]:w-full";
 const LABEL_BASE =
-  "pointer-events-none absolute left-1/2 top-[calc(100%+6px)] z-[2] w-[calc(var(--glass-icons-size)+var(--glass-icons-gap))] whitespace-nowrap text-center text-[13px] font-medium leading-[1.25] text-[var(--glass-icons-label)] [transition:opacity_0.3s_cubic-bezier(0.22,1,0.36,1),transform_0.3s_cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
+  "pointer-events-none absolute left-1/2 top-[calc(100%+8px)] z-[2] w-max max-w-[calc(var(--glass-icons-size)+var(--glass-icons-gap)-6px)] overflow-hidden text-ellipsis whitespace-nowrap text-center text-[11px] sm:text-[12px] font-medium leading-[1.2] text-[var(--glass-icons-label)] [transition:opacity_0.3s_cubic-bezier(0.22,1,0.36,1),transform_0.3s_cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none";
 const LABEL_ALWAYS = `${LABEL_BASE} [transform:translateX(-50%)] ${INTRO_HIDE}`;
 const LABEL_HOVER = `${LABEL_BASE} opacity-0 [transform:translate(-50%,-4px)] group-hover/icon:opacity-100 group-hover/icon:[transform:translate(-50%,0)] group-focus-visible/icon:opacity-100 group-focus-visible/icon:[transform:translate(-50%,0)]`;
 
