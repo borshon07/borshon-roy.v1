@@ -4,15 +4,13 @@ import { useEffect, useState } from "react";
 import ThemeToggle from "@/components/layout/ThemeToggle";
 import { profile } from "@/data/profile";
 import { cn } from "@/lib/utils";
-import MobileMenu from "./MobileMenu";
 
 interface Props {
   title?: string; // page name on inner pages (like the active app name on a Mac)
   fixed?: boolean;
-  menu?: boolean; // show the phone menu (home only)
 }
 
-export default function MenuBar({ title, fixed = false, menu = false }: Props) {
+export default function MenuBar({ title, fixed = false }: Props) {
   const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
@@ -34,20 +32,22 @@ export default function MenuBar({ title, fixed = false, menu = false }: Props) {
   return (
     <div
       className={cn(
-        "glass flex h-11 items-center justify-between rounded-none border-x-0 border-t-0 px-4 text-[13px]",
+        "glass flex h-14 items-center justify-between rounded-none border-x-0 border-t-0 px-3 text-[13px] sm:px-4",
         fixed ? "fixed inset-x-0 top-0 z-50" : "relative z-20",
       )}
     >
-      <div className="flex min-w-0 items-center gap-4">
+      <div className="flex min-w-0 items-center gap-3">
+        {/* big, obvious way back to the home screen */}
         <Link
           href="/"
-          aria-label="Home"
-          className="font-display text-sm font-bold"
+          aria-label="Go to home"
+          title="Home"
+          className="inline-flex h-10 shrink-0 items-center whitespace-nowrap rounded-xl border border-white/25 px-3.5 font-display text-lg font-bold leading-none transition-colors hover:border-cyan-neon hover:text-cyan-neon active:scale-95"
         >
           BR<span className="text-signal">/</span>
         </Link>
         {title ? (
-          <span className="font-mono text-xs font-semibold uppercase tracking-widest">
+          <span className="truncate font-mono text-xs font-semibold uppercase tracking-widest">
             {title}
           </span>
         ) : (
@@ -67,7 +67,6 @@ export default function MenuBar({ title, fixed = false, menu = false }: Props) {
           {date} {time}
         </span>
         <ThemeToggle />
-        {menu && <MobileMenu />}
       </div>
     </div>
   );
