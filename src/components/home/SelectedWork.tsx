@@ -37,12 +37,21 @@ function MiniIcons({ items, max = 5 }: { items: string[]; max?: number }) {
 
 export default function SelectedWork() {
   return (
-    <section aria-labelledby="m-work" className="mt-8">
+    <section
+      aria-labelledby="m-work"
+      className="enter mt-8"
+      style={{ "--i": 4 } as React.CSSProperties}
+    >
       <div className="mb-4 flex items-end justify-between">
-        <h2 id="m-work" className="font-mono text-[11px] uppercase tracking-[0.3em] text-signal">
+        <h2
+          id="m-work"
+          className="font-mono text-[11px] uppercase tracking-[0.3em] text-signal"
+        >
           Selected work
         </h2>
-        <span className="font-mono text-[11px] text-soft/50">{String(projects.length).padStart(2, "0")} projects</span>
+        <span className="font-mono text-[11px] text-soft/50">
+          {String(projects.length).padStart(2, "0")} projects
+        </span>
       </div>
 
       <ul className="space-y-4">
@@ -52,7 +61,11 @@ export default function SelectedWork() {
             initial={{ opacity: 0, y: 28 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-40px" }}
-            transition={{ duration: 0.6, delay: i * 0.08, ease: [0.16, 1, 0.3, 1] }}
+            transition={{
+              duration: 0.6,
+              delay: i * 0.08,
+              ease: [0.16, 1, 0.3, 1],
+            }}
           >
             <motion.article
               whileTap={{ scale: 0.985 }}
@@ -72,8 +85,12 @@ export default function SelectedWork() {
               </span>
 
               <div>
-                <h3 className="font-display text-2xl font-bold tracking-tight">{p.title}</h3>
-                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-soft/70">{p.description}</p>
+                <h3 className="font-display text-2xl font-bold tracking-tight">
+                  {p.title}
+                </h3>
+                <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-soft/70">
+                  {p.description}
+                </p>
 
                 <div className="mt-4">
                   <MiniIcons items={p.tech} />

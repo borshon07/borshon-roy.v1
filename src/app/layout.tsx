@@ -6,6 +6,7 @@ import Providers from "@/components/layout/Providers";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import Background from "@/components/layout/Background";
+import Preloader from "@/components/common/Preloader";
 
 const space = Space_Grotesk({
   subsets: ["latin"],
@@ -101,8 +102,12 @@ export const viewport: Viewport = {
   themeColor: "#0E0A08",
 };
 
-// runs before first paint so there is no dark/light flash
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:"dark"}catch(e){document.documentElement.dataset.theme="dark"}})();`;
+const PRELOADER = true; // set to false to remove the intro completely
+
+// runs before first paint: sets the theme and decides if the intro plays (once per session, home only, not for reduced motion)
+const themeScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem("theme");d.dataset.theme=(t==="light"||t==="dark")?t:"dark";var skip=${
+  PRELOADER ? "false" : "true"
+}||location.pathname!=="/"||sessionStorage.getItem("preloaded")||matchMedia("(prefers-reduced-motion: reduce)").matches;d.dataset.preloader=skip?"off":"running"}catch(e){document.documentElement.dataset.theme="dark";document.documentElement.dataset.preloader="off"}})();`;
 
 export default function RootLayout({
   children,
@@ -152,6 +157,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-svh">
+        {PRELOADER && <Preloader />}
         <Providers>
           <div className="relative isolate flex min-h-svh flex-col bg-void">
             <Background />

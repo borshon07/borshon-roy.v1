@@ -1,6 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Github, GraduationCap, Linkedin, Mail } from "lucide-react";
+import {
+  ArrowRight,
+  Github,
+  GraduationCap,
+  Linkedin,
+  Mail,
+} from "lucide-react";
 import TechChips from "@/sections/projects/TechChips";
 import { profile } from "@/data/profile";
 import SelectedWork from "./SelectedWork";
@@ -37,19 +43,32 @@ function Avatar() {
 export default function MobileHome() {
   return (
     <div className="px-4 pb-6 pt-5">
-      <section aria-labelledby="m-title" className="glass rounded-3xl p-5">
+      <section
+        aria-labelledby="m-title"
+        className="enter glass rounded-3xl p-5"
+        style={{ "--i": 2 } as React.CSSProperties}
+      >
         <div className="flex items-center gap-4">
           <Avatar />
           <div className="min-w-0">
-            <h1 id="m-title" className="font-display text-[26px] font-bold leading-tight tracking-tight">
+            <h1
+              id="m-title"
+              className="font-display text-[26px] font-bold leading-tight tracking-tight"
+            >
               {profile.name}
             </h1>
-            <p className="font-display text-base font-semibold text-electric">{profile.title}</p>
-            <p className="mt-0.5 font-mono text-[11px] uppercase tracking-widest text-soft/60">{profile.location}</p>
+            <p className="font-display text-base font-semibold text-electric">
+              {profile.title}
+            </p>
+            <p className="mt-0.5 font-mono text-[11px] uppercase tracking-widest text-soft/60">
+              {profile.location}
+            </p>
           </div>
         </div>
 
-        <p className="mt-5 text-[15px] leading-relaxed text-soft/80">{profile.heroText}</p>
+        <p className="mt-5 text-[15px] leading-relaxed text-soft/80">
+          {profile.heroText}
+        </p>
 
         <div className="mt-5">
           <TechChips items={stack} />
@@ -75,7 +94,9 @@ export default function MobileHome() {
             <li key={label}>
               <a
                 href={href}
-                {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+                {...(href.startsWith("http")
+                  ? { target: "_blank", rel: "noopener noreferrer" }
+                  : {})}
                 className="flex h-11 items-center justify-center gap-2 rounded-xl border border-white/15 text-sm active:bg-white/10"
               >
                 <Icon size={16} aria-hidden /> {label}
@@ -86,7 +107,8 @@ export default function MobileHome() {
 
         <p className="mt-5 flex items-start gap-2 text-xs leading-relaxed text-soft/60">
           <GraduationCap size={16} className="mt-px shrink-0" aria-hidden />
-          Diploma in Computer Science &amp; Technology, Dinajpur Government Polytechnic Institute. Expected graduation 2030.
+          Diploma in Computer Science &amp; Technology, Dinajpur Government
+          Polytechnic Institute. Expected graduation 2030.
         </p>
       </section>
 

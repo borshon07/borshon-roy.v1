@@ -1,18 +1,11 @@
 "use client";
 import Link from "next/link";
-import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { profile } from "@/data/profile";
 
 export default function WelcomeWindow() {
   return (
-    <motion.section
-      aria-labelledby="welcome-title"
-      initial={{ opacity: 0, y: 24, scale: 0.98 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-      className="glass w-full max-w-xl overflow-hidden rounded-2xl"
-    >
+    <section className="glass w-full max-w-xl overflow-hidden rounded-2xl">
       {/* hover anywhere on the card to glitch it */}
       <div className="glitch-card">
         <div className="glitch-inner">
@@ -20,11 +13,15 @@ export default function WelcomeWindow() {
             <span aria-hidden className="h-3 w-3 rounded-full bg-signal" />
             <span aria-hidden className="h-3 w-3 rounded-full bg-soft/25" />
             <span aria-hidden className="h-3 w-3 rounded-full bg-soft/25" />
-            <span className="mx-auto pr-12 font-mono text-[11px] tracking-widest text-soft/50">welcome.txt</span>
+            <span className="mx-auto pr-12 font-mono text-[11px] tracking-widest text-soft/50">
+              welcome.txt
+            </span>
           </div>
 
           <div className="p-8">
-            <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-cyan-neon">{profile.location}</p>
+            <p className="font-mono text-[11px] uppercase tracking-[0.3em] text-cyan-neon">
+              {profile.location}
+            </p>
             <h1
               id="welcome-title"
               className="mt-3 font-display text-[clamp(2.4rem,4.2vw,3.75rem)] font-bold leading-[0.98] tracking-tightest"
@@ -35,8 +32,8 @@ export default function WelcomeWindow() {
 
             <p className="mt-5 leading-relaxed text-soft/75">{profile.intro}</p>
             <p className="mt-4 font-mono text-xs leading-relaxed text-soft/50">
-              Currently studying: Diploma in Computer Science &amp; Technology, Dinajpur Government Polytechnic
-              Institute.
+              Currently studying: Diploma in Computer Science &amp; Technology,
+              Dinajpur Government Polytechnic Institute.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
@@ -56,6 +53,6 @@ export default function WelcomeWindow() {
           </div>
         </div>
       </div>
-    </motion.section>
+    </section>
   );
 }

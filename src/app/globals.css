@@ -300,3 +300,108 @@ main {
   .ambient-blob { animation: none; }
   .ambient-glyph { display: none; }
 }
+
+/* =========================================
+   PRELOADER (boot sequence): transform and opacity only
+========================================= */
+html[data-preloader="off"] .preloader {
+  display: none;
+}
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  /* if JS never finishes, hide it after 6 seconds */
+  animation: preloader-failsafe 0.01s linear 6s forwards;
+}
+@keyframes preloader-failsafe {
+  to {
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
+
+.preloader-half {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 50%;
+  will-change: transform;
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.preloader-top {
+  top: 0;
+  background:
+    radial-gradient(60% 140% at 50% 100%, rgb(var(--c-electric) / 0.18), transparent 70%),
+    rgb(var(--c-void));
+}
+.preloader-bottom {
+  bottom: 0;
+  background:
+    radial-gradient(60% 140% at 50% 0%, rgb(var(--c-electric) / 0.18), transparent 70%),
+    rgb(var(--c-void));
+}
+.preloader-content {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.25s ease-out, transform 0.45s ease-out;
+}
+
+.preloader[data-state="exit"] {
+  pointer-events: none;
+}
+.preloader[data-state="exit"] .preloader-top {
+  transform: translate3d(0, -101%, 0);
+}
+.preloader[data-state="exit"] .preloader-bottom {
+  transform: translate3d(0, 101%, 0);
+}
+.preloader[data-state="exit"] .preloader-content {
+  opacity: 0;
+  transform: scale(1.04);
+}
+
+/* keep the ambient background still while the intro runs */
+html[data-preloader="running"] :is(.ambient-blob, .ambient-glyph) {
+  animation-play-state: paused;
+}
+
+/* =========================================
+   HOME ENTRANCE: starts when the intro finishes (or at once when there is no intro)
+   --i sets the order: each step waits 90ms more
+========================================= */
+@keyframes enter-up {
+  from { opacity: 0; transform: translate3d(0, 28px, 0) scale(0.985); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter-down {
+  from { opacity: 0; transform: translate3d(0, -100%, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter-left {
+  from { opacity: 0; transform: translate3d(36px, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes enter-failsafe {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.enter {
+  animation: enter-up 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 90ms);
+}
+.enter-down {
+  animation-name: enter-down;
+}
+.enter-left {
+  animation-name: enter-left;
+}
+
+/* while the intro runs the home waits, invisible. If JS dies it still appears after 6.5s */
+html[data-preloader="running"] .enter {
+  opacity: 0;
+  animation: enter-failsafe 0.01s linear 6.5s both;
+}

@@ -13,7 +13,8 @@ export default function MobileTabBar() {
   return (
     <nav
       aria-label="Primary"
-      className="pointer-events-none fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
+      className="enter pointer-events-none fixed inset-x-0 bottom-0 z-50 px-3 pb-[max(0.5rem,env(safe-area-inset-bottom))] md:hidden"
+      style={{ "--i": 6 } as React.CSSProperties}
     >
       <ul className="glass pointer-events-auto mx-auto grid max-w-md grid-cols-5 rounded-3xl p-1.5">
         {navItems.map(({ href, label, Icon }) => {
@@ -25,7 +26,7 @@ export default function MobileTabBar() {
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "relative flex h-14 flex-col items-center justify-center gap-1 rounded-2xl text-[10px] font-medium transition active:scale-95",
-                  active ? "text-electric" : "text-soft/70"
+                  active ? "text-electric" : "text-soft/70",
                 )}
               >
                 {active && (

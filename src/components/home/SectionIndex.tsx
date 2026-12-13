@@ -1,22 +1,23 @@
 "use client";
 import Link from "next/link";
-import { motion } from "framer-motion";
+
 import { navItems } from "@/lib/nav";
 
 /** Desktop navigation: a big numbered index. Hover fills the row (transform only, so it stays smooth). */
 export default function SectionIndex() {
   return (
     <nav aria-label="Sections" className="w-full max-w-sm shrink-0">
-      <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-soft/50">Index</p>
+      <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.3em] text-soft/50">
+        Index
+      </p>
       <ol className="border-t border-white/20">
         {navItems.map((it, i) => {
           const Icon = it.Icon;
           return (
-            <motion.li
+            <li
               key={it.href}
-              initial={{ opacity: 0, x: 24 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.25 + i * 0.07, duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+              className="enter enter-left"
+              style={{ "--i": 4 + i } as React.CSSProperties}
             >
               <Link
                 href={it.href}
@@ -27,7 +28,9 @@ export default function SectionIndex() {
                   aria-hidden
                   className="absolute inset-0 origin-left scale-x-0 bg-electric/10 transition-transform duration-300 ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100"
                 />
-                <span className="relative font-mono text-xs text-signal">{String(i + 1).padStart(2, "0")}</span>
+                <span className="relative font-mono text-xs text-signal">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
                 <span className="relative min-w-0 flex-1">
                   <span className="block font-display text-3xl font-bold tracking-tight transition-transform duration-300 group-hover:translate-x-2">
                     {it.label}
@@ -40,7 +43,7 @@ export default function SectionIndex() {
                   <Icon size={18} aria-hidden />
                 </span>
               </Link>
-            </motion.li>
+            </li>
           );
         })}
       </ol>
